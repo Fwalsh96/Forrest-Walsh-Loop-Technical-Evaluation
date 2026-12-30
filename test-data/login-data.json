@@ -1,27 +1,23 @@
 [
   {
-    "url": "https://create-asana-like-pr-39y5.bolt.host/",
     "testName": "Valid login",
     "username": "admin",
     "password": "password123",
     "expectedResult": "success"
   },
   {
-    "url": "https://create-asana-like-pr-39y5.bolt.host/",
     "testName": "Invalid password",
     "username": "admin",
     "password": "wrongpassword",
     "expectedResult": "failure"
   },
   {
-    "url": "https://create-asana-like-pr-39y5.bolt.host/",
     "testName": "Invalid username",
     "username": "invaliduser",
     "password": "password123",
     "expectedResult": "failure"
   },
   {
-    "url": "https://create-asana-like-pr-39y5.bolt.host/",
     "testName": "Empty credentials",
     "username": "",
     "password": "",
