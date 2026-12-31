@@ -11,20 +11,17 @@ export class LoginPage extends CommonActions{
     constructor (page : Page) {
         super(page);
 
-        this.usernameInput = page.getByLabel('Email');
+        this.usernameInput = page.getByLabel('Username');
         this.passwordInput = page.getByLabel('Password');
         this.loginButton = page.getByRole('button', {name: /log in|sign in/i});
     }
 
     // Method for inputting login info
     async login(username: string, password: string) {
-        this.clearText(this.usernameInput)
         await this.usernameInput.fill(username);
 
-        this.clearText(this.passwordInput)
         await this.passwordInput.fill(password);
 
-        this.clearText(this.loginButton)
         await this.loginButton.click();
     }
 }

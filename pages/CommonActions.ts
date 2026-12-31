@@ -3,6 +3,10 @@ import { Page, Locator } from '@playwright/test';
 export class CommonActions {
   constructor(protected page: Page) {}
 
+  async openApp(page: Page){
+    await page.goto('/');
+  }
+
   async navigate(url: string) {
     await this.page.goto(url);
   }
@@ -20,6 +24,6 @@ export class CommonActions {
   }
 
   async clearText(locator: Locator) {
-    return await locator.clear();
+    await locator.clear();
   }
 }

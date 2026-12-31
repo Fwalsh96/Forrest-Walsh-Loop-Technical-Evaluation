@@ -14,21 +14,30 @@ export class WebApplicationPage extends CommonActions {
         super(page);
 
         this.WebAppBanner = page.getByRole('heading', {name: 'Web Application' });
-        this.ToDoColumn =  page.getByText('To Do', {exact: false});
-        this.InProgressColumn = page.getByText('In Progress', {exact: false});
-        this.ReviewColumn = page.getByText('Review', {exact: false});
-        this.DoneColumn = page.getByText('Done', {exact: false});
+        this.ToDoColumn =  page
+            .getByRole('heading', {name: ' To Do'})
+            .locator('..');
 
-    }
+        this.InProgressColumn = page
+            .getByRole('heading', { name: 'In Progress' })
+            .locator('..');
+        
+        this.ReviewColumn = page
+            .getByRole('heading', { name: 'Review' })
+            .locator('..');
 
-    // Method that verifys that a card is in a given column
-    async verifyColumnHasCard(column: Locator, childText: string) {
-        await expect(column.getByText(childText, {exact: false})).toBeVisible();
+        this.DoneColumn = page
+            .getByRole('heading', { name: 'Done' })
+            .locator('..');
+
     }
 
     // Method that returns a card in a given column
-    async getCardFromColumn(column: Locator, childText: string) {
-        const card = column.getByText(childText, { exact: false });
+    async verifyAndGetCardFromColumn(column: Locator, childText: string): Promise<Locator> {
+        const card = column
+            .filter({has: this.page.getByRole('heading', {name: childText, exact:true})});
+
+        await expect(card).toBeVisible();
 
         return card;
     }
