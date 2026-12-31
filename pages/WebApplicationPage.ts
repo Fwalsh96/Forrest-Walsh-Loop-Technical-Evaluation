@@ -21,14 +21,21 @@ export class WebApplicationPage extends CommonActions {
 
     }
 
+    // Method that verifys that a card is in a given column
     async verifyColumnHasCard(column: Locator, childText: string) {
         await expect(column.getByText(childText, {exact: false})).toBeVisible();
     }
 
+    // Method that returns a card in a given column
     async getCardFromColumn(column: Locator, childText: string) {
         const card = column.getByText(childText, { exact: false });
 
         return card;
+    }
+
+    // Method that verifies that a tag is on a card
+    async verifyTagOnCard(card: Locator, tagText: string) {
+        await expect(card.getByText(tagText, {exact:true})).toBeVisible();
     }
 
 }
