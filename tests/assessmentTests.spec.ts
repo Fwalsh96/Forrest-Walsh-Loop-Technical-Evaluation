@@ -9,13 +9,15 @@ let commonActions: CommonActions;
 
 test.beforeEach(async ({ page }) => {
     commonActions = new CommonActions(page);
+
+    // Open the webpage
+    commonActions.openApp(page);
+    
 });
 
 testCases.forEach((testCase) => {
 
     test(testCase.testName, async ({page}) => {
-        // Open the webpage
-        commonActions.openApp(page);
 
         // Define Pages
         const loginPage = new LoginPage(page);

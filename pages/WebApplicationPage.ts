@@ -5,30 +5,11 @@ export class WebApplicationPage extends CommonActions {
     
     // Page Objects
     readonly WebAppBanner: Locator;
-    // readonly ToDoColumn: Locator;
-    // readonly InProgressColumn: Locator;
-    // readonly ReviewColumn: Locator;
-    // readonly DoneColumn: Locator;
 
     constructor (page : Page) {
         super(page);
 
         this.WebAppBanner = page.getByRole('heading', {name: 'Web Application' });
-        // this.ToDoColumn =  page
-        //     .getByRole('heading', {name: ' To Do'})
-        //     .locator('..');
-
-        // this.InProgressColumn = page
-        //     .getByRole('heading', { name: 'In Progress' })
-        //     .locator('..');
-        
-        // this.ReviewColumn = page
-        //     .getByRole('heading', { name: 'Review' })
-        //     .locator('..');
-
-        // this.DoneColumn = page
-        //     .getByRole('heading', { name: 'Done' })
-        //     .locator('..');
 
     }
 
