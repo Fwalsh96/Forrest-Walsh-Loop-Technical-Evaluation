@@ -3,6 +3,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { WebApplicationPage } from '../pages/WebApplicationPage';
 import { CommonActions } from '../pages/CommonActions';
 import webAppTestData from '../test-data/webAppTestData.json';
+import { AppTestData } from '../interface/AppTestData';
 
 const testCases = webAppTestData as AppTestData[];
 let commonActions: CommonActions;
@@ -11,7 +12,7 @@ test.beforeEach(async ({ page }) => {
     commonActions = new CommonActions(page);
 
     // Open the webpage
-    commonActions.openApp(page);
+    await commonActions.openApp(page);
     
 });
 
@@ -26,6 +27,9 @@ testCases.forEach((testCase) => {
         // Login to the Demo App
         await loginPage.login("admin", "password123");
 
+        // Navigate to the correct application
+        await webAppPage.navigateToApplication(testCase.application);
+
         // Get the desired column
         const column = webAppPage.getColumn(testCase.column);
 
@@ -39,23 +43,3 @@ testCases.forEach((testCase) => {
         await webAppPage.verifyTagsOnCard(card, testCase.tags);
     })
 })
-
-// test('Test Case 1', async ({ page }) => {
-//     console.log('Starting Test')
-//     // Open the webpage
-//     commonActions.openApp(page);
-
-//     // Define Pages
-//     const loginPage = new LoginPage(page);
-//     const webAppPage = new WebApplicationPage(page);
-
-//     // Login to the Demo App
-//     console.log('Attempting login');
-//     await loginPage.login("admin", "password123");
-    
-//     // Verify "Implement user authentication" is in the "To Do" column
-//     const card = await webAppPage.verifyAndGetCardFromColumn(webAppPage.ToDoColumn, "Implement user authentication");
-
-//     // Confirm tags: "Feature", "High Priority"
-//     await webAppPage.verifyTagOnCard(card, "Feature");
-// });

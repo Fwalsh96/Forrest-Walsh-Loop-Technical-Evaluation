@@ -1,4 +1,4 @@
-interface AppTestData {
+export interface AppTestData {
     testName: string;
     application: string;
     column: string;

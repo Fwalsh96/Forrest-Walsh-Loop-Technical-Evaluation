@@ -5,12 +5,15 @@ export class WebApplicationPage extends CommonActions {
     
     // Page Objects
     readonly WebAppBanner: Locator;
+    readonly WebAppButton: Locator;
+    readonly MobileAppButton: Locator;
 
     constructor (page : Page) {
         super(page);
 
         this.WebAppBanner = page.getByRole('heading', {name: 'Web Application' });
-
+        this.WebAppButton = page.getByRole('button', {name:"Web Application"});
+        this.MobileAppButton = page.getByRole('button', {name:"Mobile Application"});
     }
 
     // Method that grabs a column based off the column name
@@ -42,4 +45,17 @@ export class WebApplicationPage extends CommonActions {
         }
     }
 
+    // Method that handles navigating between Mobile and Web Application panel
+    async navigateToApplication(appName: string) {
+        switch (appName.trim()) {
+            case 'Web Application':
+                await this.WebAppButton.click();
+                break;
+            case 'Mobile Application':
+                await this.MobileAppButton.click();
+                break;
+            default:
+                throw new Error(`Invalid application name: ${appName}`);
+        }
+    }
 }
